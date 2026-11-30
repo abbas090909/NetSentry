@@ -1,0 +1,40 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Database and storage
+*.db
+*.sqlite
+*.sqlite3
+db_storage/
+
+# Backup files
+*_backup.*
+
+# Generated reports
+reports/*.pdf
+
+# Test scan artifacts
+smb_test.xml
+
+# Secrets
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Backup extensions
+*.backup

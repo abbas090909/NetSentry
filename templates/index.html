@@ -1,0 +1,1464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetSentry | Security Operations Center</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+
+            <div>
+                <h2>NETSENTRY</h2>
+                <span>SECURITY FRAMEWORK</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <a href="#overview" class="nav-item active">
+                <span>◈</span> Overview
+            </a>
+
+            <a href="#scanner" class="nav-item">
+                <span>⌕</span> Network Scanner
+            </a>
+
+            <a href="#hosts" class="nav-item">
+                <span>▦</span> Discovered Hosts
+            </a>
+
+            <a href="#smb-security" class="nav-item">
+                <span>◉</span> SMB Security
+            </a>
+
+            <a href="#findings" class="nav-item">
+                <span>⚠</span> Security Analysis
+            </a>
+
+            <a href="#cve-intelligence" class="nav-item">
+                <span>⚡</span> CVE Intelligence
+            </a>
+
+            <a href="#history" class="nav-item">
+                <span>▤</span> Scan History
+            </a>
+
+            <a href="#reports" class="nav-item">
+                <span>▧</span> Reports
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM READY
+            </div>
+
+            <p>NETSENTRY v2.0</p>
+            <p>AUTHORIZED TESTING ONLY</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">
+                    SECURITY OPERATIONS CENTER
+                </p>
+
+                <h1>Network reconnaissance and vulnerability assessment</h1>
+            </div>
+
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                LOCAL INSTANCE
+            </div>
+
+        </header>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+        <div class="error-banner">
+            <strong>SCAN ERROR:</strong>
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SYSTEM OVERVIEW</p>
+                    <h2>Security Overview</h2>
+                    <p>Current assessment metrics</p>
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>DISCOVERED HOSTS</span>
+                        <span>⌘</span>
+                    </div>
+
+                    <h3>{{ hosts|length }}</h3>
+
+                    <p>Hosts in latest scan</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>OPEN PORTS</span>
+                        <span>⇄</span>
+                    </div>
+
+                    <h3>
+                        {{ hosts|map(attribute='ports')|map('length')|sum }}
+                    </h3>
+
+                    <p>Detected TCP ports</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>EXPOSURE INDICATORS</span>
+                        <span>⚠</span>
+                    </div>
+
+                    <h3>{{ findings|length }}</h3>
+
+                    <p>Require manual verification</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>SAVED ASSESSMENTS</span>
+                        <span>▤</span>
+                    </div>
+
+                    <h3>{{ history|length }}</h3>
+
+                    <p>Stored scan records</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NETWORK SCANNER -->
+
+        <section id="scanner" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">RECONNAISSANCE ENGINE</p>
+                    <h2>Network Scanner</h2>
+                    <p>Start an authorized network security assessment.</p>
+                </div>
+
+            </div>
+
+
+            <div class="panel scanner-panel">
+
+                <div class="panel-header">
+                    <span>NMAP ENGINE</span>
+                    <span class="status-dot"></span>
+                </div>
+
+
+                <form action="/scan" method="POST" class="scan-form">
+
+                    <label for="target">
+                        TARGET IP / SUBNET
+                    </label>
+
+                    <input
+                        type="text"
+                        id="target"
+                        name="target"
+                        placeholder="Enter authorized private IP or subnet"
+                        value="{{ target }}"
+                        required
+                    >
+
+
+                    <label for="profile">
+                        SCANNING PROFILE
+                    </label>
+
+                    <select name="profile" id="profile" required>
+
+                        {% for key, profile in scan_profiles.items() %}
+
+                        <option
+                            value="{{ key }}"
+                            {% if selected_profile == key %}selected{% endif %}
+                        >
+                            {{ profile.name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+			<div class="authorization-confirmation">
+
+    <label class="authorization-label">
+        <input
+            type="checkbox"
+            name="authorization"
+            value="confirmed"
+            required
+        >
+
+        <span>
+            I confirm that I am authorized to assess this
+            target network.
+        </span>
+    </label>
+
+    <p>
+        Scans are restricted to private IPv4 and localhost
+        targets within the permitted scope.
+    </p>
+
+</div>
+
+                    <button type="submit" class="scan-button">
+                        INITIATE SCAN
+                    </button>
+
+                </form>
+
+
+                <div class="scan-info">
+                    <span>i</span>
+
+                    Authorized private IPv4 and localhost targets only.
+                    Maximum subnet size: /24.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSESSMENT CONSOLE -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SYSTEM MONITORING</p>
+                    <h2>Assessment Console</h2>
+                </div>
+
+            </div>
+
+
+            <div class="console-panel">
+
+                <div class="console-header">
+
+                    <div class="console-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span>NETSENTRY / LOCAL</span>
+
+                </div>
+
+
+                <div class="console-body">
+
+                    <p class="console-command">
+                        root@netsentry:~$ security-engine status
+                    </p>
+
+                    <p class="console-success">
+                        [+] Flask application initialized
+                    </p>
+
+                    <p class="console-success">
+                        [+] Nmap scanning engine available
+                    </p>
+
+                    <p class="console-success">
+                        [+] SQLite database connected
+                    </p>
+
+                    <p class="console-success">
+                        [+] CVE intelligence module available
+                    </p>
+
+                    <p class="console-muted">
+                        [*] Awaiting authorized scan request...
+                    </p>
+
+                    <p class="console-muted">
+                        [*] This panel displays application status,
+                        not live scan events.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCOVERED HOSTS -->
+
+        <section id="hosts" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">ASSET DISCOVERY</p>
+                    <h2>Discovered Network Hosts</h2>
+                </div>
+
+                <span class="count-badge">
+                    {{ hosts|length }} HOSTS
+                </span>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>IP ADDRESS</th>
+                                <th>HOSTNAME</th>
+                                <th>STATE</th>
+                                <th>OPEN PORTS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% if hosts %}
+
+                                {% for host in hosts %}
+
+                                <tr>
+
+                                    <td>{{ host.ip }}</td>
+
+                                    <td>
+                                        {{ host.hostname or 'N/A' }}
+                                    </td>
+
+                                    <td>
+                                        <span class="state-badge">
+                                            {{ host.state|upper }}
+                                        </span>
+                                    </td>
+
+                                    <td>{{ host.ports|length }}</td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No host results available.
+                                        Run a network scan to begin.
+                                    </td>
+                                </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                
+                </div>
+
+            </div>
+
+            <!-- WINDOWS HOST EVIDENCE -->
+
+            {% set inventory = namespace(found=false) %}
+
+            {% for host in hosts %}
+                {% if host.os_inventory_collection_status == 'COLLECTED'
+                      or host.os_product
+                      or host.os_full_build %}
+                    {% set inventory.found = true %}
+                {% endif %}
+            {% endfor %}
+
+            {% if inventory.found %}
+
+            <div class="panel windows-evidence-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">LOCAL SYSTEM INTELLIGENCE</p>
+                        <h2>Windows Host Evidence</h2>
+                    </div>
+
+                    <span class="count-badge">CIM + REGISTRY INVENTORY</span>
+                </div>
+
+                {% for host in hosts %}
+
+                    {% if host.os_inventory_collection_status == 'COLLECTED'
+                          or host.os_product
+                          or host.os_full_build %}
+
+                    <div class="windows-evidence-card">
+
+                        <div class="windows-evidence-header">
+                            <div>
+                                <h3>{{ host.hostname or host.os_local_hostname or 'Windows Host' }}</h3>
+                                <p>{{ host.ip }}</p>
+                            </div>
+
+                            <span class="windows-status">
+                                {{ host.os_inventory_collection_status or 'AVAILABLE' }}
+                            </span>
+                        </div>
+
+                        <div class="windows-evidence-grid">
+
+                            <div class="evidence-item">
+                                <span>PRODUCT</span>
+                                <strong>{{ host.os_product or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>EDITION</span>
+                                <strong>{{ host.os_edition or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>DISPLAY VERSION</span>
+                                <strong>{{ host.os_display_version or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>FULL BUILD</span>
+                                <strong>{{ host.os_full_build or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>ARCHITECTURE</span>
+                                <strong>{{ host.os_architecture or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>VERIFICATION</span>
+                                <strong>{{ host.os_verification_status or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>EVIDENCE SOURCE</span>
+                                <strong>{{ host.os_evidence_source or 'N/A' }}</strong>
+                            </div>
+
+                            <div class="evidence-item">
+                                <span>LOCAL HOSTNAME</span>
+                                <strong>{{ host.os_local_hostname or 'N/A' }}</strong>
+                            </div>
+
+                        </div>
+
+                        {% if host.os_metadata_warning %}
+
+                        <div class="evidence-warning">
+                            <strong>METADATA WARNING</strong>
+                            <p>{{ host.os_metadata_warning }}</p>
+                        </div>
+
+                        {% endif %}
+
+                        <p class="evidence-note">
+    		Windows identity is based on local CIM evidence, while Registry
+    		metadata is preserved separately from Nmap fingerprint evidence.
+    		VERSION_VERIFIED indicates that inventory fields passed validation;
+    		it does not independently authenticate the Windows product identity.	
+	  </p>
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PORT ENUMERATION -->
+
+
+        <!-- PORT ENUMERATION -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SERVICE ENUMERATION</p>
+                    <h2>Port & Service Intelligence</h2>
+                </div>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>HOST</th>
+                                <th>PORT</th>
+                                <th>SERVICE</th>
+                                <th>PRODUCT</th>
+                                <th>VERSION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% set port_count = namespace(value=0) %}
+
+                            {% for host in hosts %}
+
+                                {% for port in host.ports %}
+
+                                    {% set port_count.value = port_count.value + 1 %}
+
+                                    <tr>
+
+                                        <td>{{ host.ip }}</td>
+
+                                        <td>{{ port.port }}</td>
+
+                                        <td>{{ port.service }}</td>
+
+                                        <td>
+                                            {{ port.product or 'Unknown' }}
+                                        </td>
+
+                                        <td>
+                                            {{ port.version or 'Unknown' }}
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            {% endfor %}
+
+
+                            {% if port_count.value == 0 %}
+
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        No open TCP ports detected in the latest results.
+                                    </td>
+                                </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SMB SECURITY ASSESSMENT -->
+
+        <section id="smb-security" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">PROTOCOL SECURITY ANALYSIS</p>
+                    <h2>SMB Security Assessment</h2>
+
+                    <p>
+                        SMB protocol discovery, legacy protocol detection
+                        and message signing verification.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% set smb_count = namespace(value=0) %}
+
+            {% for host in hosts %}
+
+                {% if host.smb %}
+                    {% set smb_count.value = smb_count.value + 1 %}
+                {% endif %}
+
+            {% endfor %}
+
+
+            {% if smb_count.value > 0 %}
+
+                {% for host in hosts %}
+
+                    {% if host.smb %}
+
+                    <div class="panel table-panel">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <p class="eyebrow">TARGET HOST</p>
+                                <h3>{{ host.ip }}</h3>
+                            </div>
+
+                            <span class="count-badge">
+                                SMB DETECTED
+                            </span>
+
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>SECURITY CHECK</th>
+                                        <th>RESULT</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>Supported SMB Protocols</td>
+
+                                        <td>
+
+                                            {% if host.smb.protocols %}
+
+                                                {% for protocol in host.smb.protocols %}
+
+                                                    <span class="state-badge">
+                                                        SMB {{ protocol }}
+                                                    </span>
+
+                                                {% endfor %}
+
+                                            {% else %}
+
+                                                Unknown
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <td>SMBv1 Detection</td>
+
+                                        <td>
+
+                                            {% if host.smb.smb1_observed %}
+
+                                                <span class="severity-badge severity-high">
+                                                    DETECTED
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="state-badge">
+                                                    NOT OBSERVED
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <td>SMB Message Signing</td>
+
+                                        <td>
+
+                                            {% if host.smb.signing_status == 'ENABLED_REQUIRED' %}
+
+                                                <span class="state-badge">
+                                                    ENABLED AND REQUIRED
+                                                </span>
+
+                                            {% elif host.smb.signing_status == 'ENABLED_NOT_REQUIRED' %}
+
+                                                <span class="severity-badge severity-medium">
+                                                    ENABLED, NOT REQUIRED
+                                                </span>
+
+                                            {% elif host.smb.signing_status == 'DISABLED' %}
+
+                                                <span class="severity-badge severity-high">
+                                                    DISABLED
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="state-badge">
+                                                    UNKNOWN
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div style="padding: 20px;">
+
+                            <h4>Protocol Evidence</h4>
+
+                            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ host.smb.protocol_evidence or 'No protocol evidence available.' }}</pre>
+
+                            <h4 style="margin-top: 20px;">Security Evidence</h4>
+
+                            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ host.smb.security_evidence or 'No security evidence available.' }}</pre>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="panel">
+
+                    <p class="empty-state">
+                        No SMB security evidence available.
+                        Run a Standard or Comprehensive scan.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="disclaimer">
+
+                <span>ⓘ</span>
+
+                SMB protocol observations are based on Nmap script
+                responses. NOT OBSERVED does not guarantee that a
+                protocol is disabled.
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY FINDINGS -->
+
+        <section id="findings" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SECURITY ANALYSIS</p>
+                    <h2>Potential Exposure Indicators</h2>
+
+                    <p>
+                        Port-based indicators generated by the current analysis engine.
+                    </p>
+
+                </div>
+
+                <span class="count-badge">
+                    {{ findings|length }} FINDINGS
+                </span>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>HOST</th>
+                                <th>PORT</th>
+                                <th>DESCRIPTION</th>
+                                <th>SEVERITY</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% if findings %}
+
+                                {% for finding in findings %}
+
+                                <tr>
+
+                                    <td>{{ finding.ip }}</td>
+
+                                    <td>{{ finding.port }}</td>
+
+                                    <td>{{ finding.description }}</td>
+
+                                    <td>
+
+                                        <span class="severity-badge severity-{{ finding.severity|lower }}">
+                                            {{ finding.severity|upper }}
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No configured exposure indicators detected.
+                                    </td>
+                                </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="disclaimer">
+
+                <span>ⓘ</span>
+
+                These are preliminary exposure indicators,
+                not confirmed vulnerabilities. Manual verification is required.
+
+            </div>
+
+        </section>
+
+
+        <!-- CVE INTELLIGENCE CENTER -->
+
+        <section id="cve-intelligence" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">VULNERABILITY INTELLIGENCE</p>
+                    <h2>CVE Intelligence Center</h2>
+
+                    <p>
+                        NVD-based CVE discovery and software applicability assessment.
+                    </p>
+                </div>
+
+                <span class="count-badge">
+                    {{ cve_stats.total }} CVEs
+                </span>
+
+            </div>
+
+
+            <!-- CVE STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>TOTAL CVEs</span>
+                        <span>◉</span>
+                    </div>
+
+                    <h3>{{ cve_stats.total }}</h3>
+
+                    <p>Retrieved CVE records</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>CRITICAL</span>
+                        <span>🔴</span>
+                    </div>
+
+                    <h3>{{ cve_stats.critical }}</h3>
+
+                    <p>Critical severity records</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>HIGH</span>
+                        <span>▲</span>
+                    </div>
+
+                    <h3>{{ cve_stats.high }}</h3>
+
+                    <p>High severity records</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>MEDIUM</span>
+                        <span>◆</span>
+                    </div>
+
+                    <h3>{{ cve_stats.medium }}</h3>
+
+                    <p>Medium severity records</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>LOW</span>
+                        <span>●</span>
+                    </div>
+
+                    <h3>{{ cve_stats.low }}</h3>
+
+                    <p>Low severity records</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>POTENTIAL MATCHES</span>
+                        <span>✓</span>
+                    </div>
+
+                    <h3>{{ cve_stats.potential_matches }}</h3>
+
+                    <p>Potential applicability matches</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICABILITY STATUS -->
+
+            <div class="panel table-panel" style="margin-top: 20px; padding: 20px;">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Applicability Assessment</h3>
+
+                        <p>
+                            NVD configuration matching against discovered software evidence.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>REVIEW REQUIRED</span>
+                        </div>
+
+                        <h3>{{ cve_stats.review_required }}</h3>
+
+                        <p>Insufficient evidence for a decision</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>NOT MATCHED</span>
+                        </div>
+
+                        <h3>{{ cve_stats.not_matched }}</h3>
+
+                        <p>Available evidence does not match</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>NVD QUERIES</span>
+                        </div>
+
+                        <h3>{{ cve_queries }}</h3>
+
+                        <p>Queries performed in latest assessment</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CVE RESULTS TABLE -->
+
+            <div class="panel table-panel" style="margin-top: 20px;">
+
+                <div class="panel-header">
+                    <span>VULNERABILITY RECORDS</span>
+                    <span>{{ cve_results|length }} RESULTS</span>
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>CVE ID</th>
+                                <th>HOST</th>
+                                <th>PORT</th>
+                                <th>TYPE</th>
+                                <th>PRODUCT</th>
+                                <th>VERSION</th>
+                                <th>CVSS</th>
+                                <th>SEVERITY</th>
+                                <th>MATCH STATUS</th>
+                                <th>NVD</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% if cve_results %}
+
+                                {% for cve in cve_results %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>{{ cve.cve_id or 'N/A' }}</strong>
+                                    </td>
+
+                                    <td>{{ cve.ip or 'N/A' }}</td>
+
+                                    <td>
+                                        {% if cve.source == 'host_os' %}
+                                            HOST OS
+                                        {% else %}
+                                            {{ cve.port or 'N/A' }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if cve.source == 'host_os' %}
+                                            <span class="state-badge">
+                                                OPERATING SYSTEM
+                                            </span>
+                                        {% else %}
+                                            <span class="state-badge">
+                                                SERVICE
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ cve.detected_product or cve.product or 'Unknown' }}
+                                    </td>
+
+                                    <td>
+                                        {{ cve.detected_version or 'Unknown' }}
+                                    </td>
+
+                                    <td>
+                                        {{ cve.cvss_score if cve.cvss_score is not none else 'N/A' }}
+                                    </td>
+
+                                    <td>
+
+                                        <span class="severity-badge severity-{{ (cve.cvss_severity or 'unknown')|lower }}">
+                                            {{ cve.cvss_severity or 'UNKNOWN' }}
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        <span class="state-badge">
+                                            {{ cve.match_status or 'UNKNOWN' }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        {% if cve.cve_id %}
+
+                                        <a
+                                            href="https://nvd.nist.gov/vuln/detail/{{ cve.cve_id }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+                                            View NVD
+                                        </a>
+
+                                        {% else %}
+
+                                        N/A
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="10" class="empty-state">
+
+                                        No CVE results available.
+
+                                        <br>
+
+                                        Run a new network assessment to begin CVE analysis.
+
+                                    </td>
+
+                                </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- CVE ERRORS -->
+
+            {% if cve_errors %}
+
+            <div class="error-banner" style="margin-top: 20px;">
+
+                <strong>CVE ANALYSIS WARNINGS</strong>
+
+                {% for cve_error in cve_errors %}
+
+                    <p>{{ cve_error }}</p>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- CVE DISCLAIMER -->
+
+            <div class="disclaimer">
+
+                <span>ⓘ</span>
+
+                CVE records are intelligence-based assessment results.
+                A potential match does not confirm an exploitable vulnerability.
+                Manual validation of the affected product, version and configuration is required.
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+
+        <section id="history" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">ASSESSMENT RECORDS</p>
+                    <h2>Scan History</h2>
+                </div>
+
+                <span class="count-badge">
+                    {{ history|length }} RECORDS
+                </span>
+
+            </div>
+
+
+            <div class="panel table-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>SCAN ID</th>
+                                <th>TARGET</th>
+                                <th>DATE</th>
+                                <th>RECORD STATUS</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% if history %}
+
+                                {% for item in history %}
+
+                                <tr>
+
+                                    <td>#{{ item[0] }}</td>
+
+                                    <td>{{ item[1] }}</td>
+
+                                    <td>{{ item[2] }}</td>
+
+                                    <td>
+                                        <span class="state-badge">
+                                            STORED
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No assessment records available.
+                                    </td>
+                                </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+
+        <section id="reports" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">DOCUMENTATION</p>
+                    <h2>Security Assessment Report</h2>
+
+                    <p>
+                        Generate and download the PDF report
+                        from the latest completed assessment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel report-panel">
+
+                {% if report_ready %}
+
+                    <div class="report-status">
+
+                        <span class="report-icon">▧</span>
+
+                        <div>
+                            <h3>REPORT AVAILABLE</h3>
+                            <p>Latest assessment report is ready.</p>
+                        </div>
+
+                    </div>
+
+
+                    <a href="{{ url_for('download_report') }}"
+                       class="scan-button report-button">
+
+                        ↓ DOWNLOAD PDF REPORT
+
+                    </a>
+
+                {% else %}
+
+                    <div class="report-status">
+
+                        <span class="report-icon">▧</span>
+
+                        <div>
+                            <h3>REPORT NOT YET GENERATED</h3>
+                            <p>Run an assessment to generate a PDF report.</p>
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>
+                NETSENTRY SECURITY FRAMEWORK
+                <span>•</span>
+                VERSION 2.0 INTERFACE
+            </p>
+
+            <p>
+                For authorized security testing and educational use.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
