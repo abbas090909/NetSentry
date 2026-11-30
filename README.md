@@ -41,33 +41,36 @@ It provides a web-based dashboard that combines network scanning, security analy
 | ReportLab | PDF report generation |
 | Requests | HTTP requests for external CVE intelligence |
 
-## Project Structure
-
-```text
 NetSentry/
-â”œâ”€â”€ analyzer/
-â”‚   â”œâ”€â”€ analyzer.py
-â”‚   â”œâ”€â”€ cve_intelligence.py
-â”‚   â””â”€â”€ windows_inventory.py
-â”œâ”€â”€ reports/
-â”‚   â””â”€â”€ report.py
-â”œâ”€â”€ scanner/
-â”‚   â””â”€â”€ scanner.py
-â”œâ”€â”€ static/
-â”‚   â””â”€â”€ style.css
-â”œâ”€â”€ templates/
-â”‚   â””â”€â”€ index.html
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ ARCHITECTURE.md
-â”‚   â””â”€â”€ PROJECT_DOCUMENTATION.md
-â”œâ”€â”€ app.py
-â”œâ”€â”€ database.py
-â”œâ”€â”€ qa_profiles.py
-â”œâ”€â”€ qa_validation.py
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
-```
+|
+|-- analyzer/
+|   |-- analyzer.py
+|   |-- cve_intelligence.py
+|   `-- windows_inventory.py
+|
+|-- reports/
+|   `-- report.py
+|
+|-- scanner/
+|   `-- scanner.py
+|
+|-- static/
+|   `-- style.css
+|
+|-- templates/
+|   `-- index.html
+|
+|-- docs/
+|   |-- ARCHITECTURE.md
+|   `-- PROJECT_DOCUMENTATION.md
+|
+|-- app.py
+|-- database.py
+|-- qa_profiles.py
+|-- qa_validation.py
+|-- requirements.txt
+|-- .gitignore
+`-- README.md
 
 ## Installation
 
