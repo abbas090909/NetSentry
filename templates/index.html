@@ -40,35 +40,41 @@
             <p class="sidebar-label">MAIN MENU</p>
 
             <a href="#overview" class="nav-item active">
-                <span>◈</span> Overview
+                <span>&#9672;</span> Overview
             </a>
 
             <a href="#scanner" class="nav-item">
-                <span>⌕</span> Network Scanner
+                <span>&#8981;</span> Network Scanner
+            </a>
+            <a href="#console" class="nav-item">
+                <span>&#9673;</span> Assessment Console
             </a>
 
             <a href="#hosts" class="nav-item">
-                <span>▦</span> Discovered Hosts
+                <span>&#9638;</span> Discovered Hosts
+            </a>
+            <a href="#services" class="nav-item">
+                <span>&#9638;</span> Port &amp; Service Intelligence
             </a>
 
             <a href="#smb-security" class="nav-item">
-                <span>◉</span> SMB Security
+                <span>&#9673;</span> SMB Security
             </a>
 
             <a href="#findings" class="nav-item">
-                <span>⚠</span> Security Analysis
+                <span>&#9888;</span> Security Analysis
             </a>
 
             <a href="#cve-intelligence" class="nav-item">
-                <span>⚡</span> CVE Intelligence
+                <span>&#9889;</span> CVE Intelligence
             </a>
 
             <a href="#history" class="nav-item">
-                <span>▤</span> Scan History
+                <span>&#9636;</span> Scan History
             </a>
 
             <a href="#reports" class="nav-item">
-                <span>▧</span> Reports
+                <span>&#9639;</span> Reports
             </a>
 
         </div>
@@ -145,7 +151,7 @@
 
                     <div class="stat-top">
                         <span>DISCOVERED HOSTS</span>
-                        <span>⌘</span>
+                        <span>&#8984;</span>
                     </div>
 
                     <h3>{{ hosts|length }}</h3>
@@ -159,7 +165,7 @@
 
                     <div class="stat-top">
                         <span>OPEN PORTS</span>
-                        <span>⇄</span>
+                        <span>&#8644;</span>
                     </div>
 
                     <h3>
@@ -175,7 +181,7 @@
 
                     <div class="stat-top">
                         <span>EXPOSURE INDICATORS</span>
-                        <span>⚠</span>
+                        <span>&#9888;</span>
                     </div>
 
                     <h3>{{ findings|length }}</h3>
@@ -189,7 +195,7 @@
 
                     <div class="stat-top">
                         <span>SAVED ASSESSMENTS</span>
-                        <span>▤</span>
+                        <span>&#9636;</span>
                     </div>
 
                     <h3>{{ history|length }}</h3>
@@ -304,7 +310,7 @@
 
         <!-- ASSESSMENT CONSOLE -->
 
-        <section class="dashboard-section">
+        <section id="console" class="dashboard-section">
 
             <div class="section-heading">
 
@@ -570,7 +576,7 @@
 
         <!-- PORT ENUMERATION -->
 
-        <section class="dashboard-section">
+        <section id="services" class="dashboard-section">
 
             <div class="section-heading">
 
@@ -846,7 +852,7 @@
 
             <div class="disclaimer">
 
-                <span>ⓘ</span>
+                <span>&#9432;</span>
 
                 SMB protocol observations are based on Nmap script
                 responses. NOT OBSERVED does not guarantee that a
@@ -942,7 +948,7 @@
 
             <div class="disclaimer">
 
-                <span>ⓘ</span>
+                <span>&#9432;</span>
 
                 These are preliminary exposure indicators,
                 not confirmed vulnerabilities. Manual verification is required.
@@ -982,7 +988,7 @@
 
                     <div class="stat-top">
                         <span>TOTAL CVEs</span>
-                        <span>◉</span>
+                        <span>&#9673;</span>
                     </div>
 
                     <h3>{{ cve_stats.total }}</h3>
@@ -996,7 +1002,7 @@
 
                     <div class="stat-top">
                         <span>CRITICAL</span>
-                        <span>🔴</span>
+                        <span>ðŸ”´</span>
                     </div>
 
                     <h3>{{ cve_stats.critical }}</h3>
@@ -1010,7 +1016,7 @@
 
                     <div class="stat-top">
                         <span>HIGH</span>
-                        <span>▲</span>
+                        <span>&#9650;</span>
                     </div>
 
                     <h3>{{ cve_stats.high }}</h3>
@@ -1024,7 +1030,7 @@
 
                     <div class="stat-top">
                         <span>MEDIUM</span>
-                        <span>◆</span>
+                        <span>&#9670;</span>
                     </div>
 
                     <h3>{{ cve_stats.medium }}</h3>
@@ -1038,7 +1044,7 @@
 
                     <div class="stat-top">
                         <span>LOW</span>
-                        <span>●</span>
+                        <span>&#9679;</span>
                     </div>
 
                     <h3>{{ cve_stats.low }}</h3>
@@ -1052,7 +1058,7 @@
 
                     <div class="stat-top">
                         <span>POTENTIAL MATCHES</span>
-                        <span>✓</span>
+                        <span>&#10003;</span>
                     </div>
 
                     <h3>{{ cve_stats.potential_matches }}</h3>
@@ -1285,7 +1291,7 @@
 
             <div class="disclaimer">
 
-                <span>ⓘ</span>
+                <span>&#9432;</span>
 
                 CVE records are intelligence-based assessment results.
                 A potential match does not confirm an exploitable vulnerability.
@@ -1403,7 +1409,7 @@
 
                     <div class="report-status">
 
-                        <span class="report-icon">▧</span>
+                        <span class="report-icon">&#9639;</span>
 
                         <div>
                             <h3>REPORT AVAILABLE</h3>
@@ -1416,7 +1422,7 @@
                     <a href="{{ url_for('download_report') }}"
                        class="scan-button report-button">
 
-                        ↓ DOWNLOAD PDF REPORT
+                        &#8595; DOWNLOAD PDF REPORT
 
                     </a>
 
@@ -1424,7 +1430,7 @@
 
                     <div class="report-status">
 
-                        <span class="report-icon">▧</span>
+                        <span class="report-icon">&#9639;</span>
 
                         <div>
                             <h3>REPORT NOT YET GENERATED</h3>
@@ -1446,7 +1452,7 @@
 
             <p>
                 NETSENTRY SECURITY FRAMEWORK
-                <span>•</span>
+                <span>&#8226;</span>
                 VERSION 2.0 INTERFACE
             </p>
 
@@ -1460,5 +1466,57 @@
 
 </div>
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sections = document.querySelectorAll(".dashboard-section");
+    const links = document.querySelectorAll(".nav-item[href^='#']");
+
+    function showPage(pageId) {
+        const target = document.getElementById(pageId);
+
+        if (!target || !target.classList.contains("dashboard-section")) {
+            pageId = "overview";
+        }
+
+        sections.forEach(function (section) {
+            section.classList.toggle(
+                "page-hidden",
+                section.id !== pageId
+            );
+        });
+
+        links.forEach(function (link) {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + pageId
+            );
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    links.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            const pageId = this.getAttribute("href").substring(1);
+
+            if (window.location.hash !== "#" + pageId) {
+                window.location.hash = pageId;
+            } else {
+                showPage(pageId);
+            }
+        });
+    });
+
+    window.addEventListener("hashchange", function () {
+        showPage(window.location.hash.substring(1) || "overview");
+    });
+
+    showPage(window.location.hash.substring(1) || "overview");
+});
+</script>
 </body>
 </html>
